@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBM Data Fabric — Mainframe Modernization & Data Products</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f6;
+    --panel:#ffffff;
+    --panel-2:#f6f8fb;
+    --line:#dadfe8;
+    --line-soft:#e6eaf1;
+    --ink:#13171d;
+    --ink-2:#4d5560;
+    --ink-3:#7b8492;
+    --ibm:#0f62fe;
+    --ibm-deep:#0043ce;
+    --data:#fa4d56;
+    --data-deep:#da1e28;
+    --gov:#24a148;
+    --gov-deep:#198038;
+    --analytics:#8a3ffc;
+    --analytics-deep:#6929c4;
+    --rules:#ff832b;
+    --rules-deep:#d74108;
+    --native:#5a6571;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;}
+  body{
+    background:
+      radial-gradient(900px 520px at 8% -10%, rgba(250,77,86,.07), transparent 60%),
+      radial-gradient(820px 520px at 94% 6%, rgba(36,161,72,.06), transparent 55%),
+      var(--bg);
+    min-height:100vh;
+  }
+  .wrap{max-width:1460px;margin:0 auto;padding:32px 30px 70px;}
+
+  header{margin-bottom:24px;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--data);margin:0 0 10px;}
+  h1{font-size:27px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px;line-height:1.16;color:var(--ink);}
+  h1 .light{color:var(--ink-3);font-weight:300;}
+  .sub{color:var(--ink-2);font-size:13.5px;max-width:980px;line-height:1.58;margin:0;}
+  .sub b{font-weight:600;}
+
+  .head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;}
+  .head-main{min-width:0;}
+  .byline{flex:0 0 auto;text-align:right;border-right:3px solid var(--data);padding-right:15px;margin-top:2px;}
+  .byline .by-k{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px;}
+  .byline .by-name{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.01em;}
+  .byline .by-role{font-size:11px;color:var(--data-deep);font-weight:500;margin-top:3px;letter-spacing:.01em;}
+
+  .board{
+    border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(180deg,#ffffff,#fbfcfe);
+    box-shadow:0 1px 3px rgba(16,24,40,.05),0 18px 46px rgba(16,24,40,.06);
+    padding:22px;position:relative;overflow:hidden;
+  }
+
+  .zone-tab{display:inline-flex;align-items:center;gap:9px;font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:.15em;text-transform:uppercase;padding:6px 14px;border-radius:30px;font-weight:600;}
+  .zone-tab .dot{width:8px;height:8px;border-radius:50%;}
+  .zt-gov{background:rgba(36,161,72,.1);color:var(--gov-deep);border:1px solid rgba(36,161,72,.32);}
+  .zt-gov .dot{background:var(--gov);}
+  .zt-data{background:rgba(250,77,86,.1);color:var(--data-deep);border:1px solid rgba(250,77,86,.32);}
+  .zt-data .dot{background:var(--data);}
+  .zt-analytics{background:rgba(138,63,252,.1);color:var(--analytics-deep);border:1px solid rgba(138,63,252,.32);}
+  .zt-analytics .dot{background:var(--analytics);}
+  .zt-rules{background:rgba(255,131,43,.1);color:var(--rules-deep);border:1px solid rgba(255,131,43,.32);}
+  .zt-rules .dot{background:var(--rules);}
+
+  /* GOVERNANCE canopy */
+  .gov-zone{
+    border:1px solid rgba(36,161,72,.26);border-radius:13px;
+    background:linear-gradient(180deg,rgba(36,161,72,.06),rgba(36,161,72,.015));
+    padding:15px 16px 17px;margin-bottom:8px;
+  }
+  .gov-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:wrap;}
+  .gov-head .desc{font-size:12px;color:var(--ink-2);}
+  .gov-head .desc b{color:var(--gov-deep);font-weight:600;}
+  .gov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+  .cap{
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 13px 14px;cursor:pointer;transition:.16s;position:relative;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .cap:hover{transform:translateY(-2px);border-color:var(--gov);box-shadow:0 10px 24px rgba(25,128,56,.12);}
+  .cap .cap-k{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--gov-deep);margin-bottom:7px;font-weight:500;line-height:1.3;}
+  .cap .cap-prod{font-size:14px;font-weight:600;line-height:1.22;color:var(--ink);}
+  .cap .cap-sub{font-size:10px;color:var(--ink-3);margin-top:4px;line-height:1.35;font-family:'IBM Plex Mono',monospace;}
+  .cap .cap-why{font-size:11.5px;color:var(--ink-2);margin-top:9px;line-height:1.45;padding-top:9px;border-top:1px solid var(--line-soft);}
+  .cap .edge{position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--gov-deep);}
+
+  .canopy-link{display:flex;align-items:center;gap:8px;justify-content:center;margin:10px 0 7px;color:var(--gov-deep);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;}
+  .canopy-link .ln{height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--gov),transparent);}
+
+  /* BUSINESS RULES zone */
+  .rules-zone{
+    border:1px solid rgba(255,131,43,.26);border-radius:13px;
+    background:linear-gradient(180deg,rgba(255,131,43,.05),rgba(255,131,43,.012));
+    padding:15px 16px 17px;margin-bottom:8px;
+  }
+  .rules-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:wrap;}
+  .rules-head .desc{font-size:12px;color:var(--ink-2);}
+  .rules-head .desc b{color:var(--rules-deep);font-weight:600;}
+  .rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;}
+  .rules-cap{
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 13px 14px;cursor:pointer;transition:.16s;position:relative;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .rules-cap:hover{transform:translateY(-2px);border-color:var(--rules);box-shadow:0 10px 24px rgba(215,65,8,.12);}
+  .rules-cap .edge{position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--rules-deep);}
+  .rules-cap .cap-k{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--rules-deep);margin-bottom:7px;font-weight:500;line-height:1.3;}
+  .rules-cap .cap-prod{font-size:14px;font-weight:600;line-height:1.22;color:var(--ink);}
+  .rules-cap .cap-sub{font-size:10px;color:var(--ink-3);margin-top:4px;line-height:1.35;font-family:'IBM Plex Mono',monospace;}
+  .rules-cap .cap-why{font-size:11.5px;color:var(--ink-2);margin-top:9px;line-height:1.45;padding-top:9px;border-top:1px solid var(--line-soft);}
+
+  /* DATA FLOW spine */
+  .data-zone{
+    border:1px solid rgba(250,77,86,.26);border-radius:13px;
+    background:linear-gradient(180deg,rgba(250,77,86,.05),rgba(250,77,86,.012));
+    padding:15px 16px 17px;margin-bottom:8px;
+  }
+  .data-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:15px;flex-wrap:wrap;}
+  .data-head .desc{font-size:12px;color:var(--ink-2);}
+  .data-head .desc b{color:var(--data-deep);font-weight:600;}
+
+  .spine{display:grid;grid-template-columns:1fr auto 1.1fr auto 1fr auto 1fr;align-items:stretch;}
+  .col{display:flex;flex-direction:column;gap:10px;}
+  .col-head{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:1px;text-align:center;}
+
+  .est{border-radius:11px;padding:13px 14px;border:1px solid var(--line);background:var(--panel);height:100%;box-shadow:0 1px 2px rgba(16,24,40,.04);}
+  .est.core{border-color:rgba(90,101,113,.4);background:linear-gradient(180deg,#f7f9fc,#eef2f7);}
+  .est .est-k{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--native);margin-bottom:8px;}
+  .est .est-nm{font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);}
+  .est .est-li{font-size:11.5px;color:var(--ink-2);margin-top:8px;display:flex;gap:7px;line-height:1.35;}
+  .est .est-li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--native);margin-top:6px;flex:0 0 auto;}
+
+  .node{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;transition:.16s;position:relative;box-shadow:0 1px 2px rgba(16,24,40,.04);}
+  .node:hover{transform:translateY(-2px);border-color:var(--data);box-shadow:0 10px 24px rgba(218,30,40,.12);}
+  .node .edge{position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:3px;background:var(--data);}
+  .node .nd-prod{font-size:13px;font-weight:600;line-height:1.22;color:var(--ink);}
+  .node .nd-sub{font-size:10.5px;color:var(--ink-3);margin-top:4px;line-height:1.35;font-family:'IBM Plex Mono',monospace;}
+  .node .nd-why{font-size:11px;color:var(--ink-2);margin-top:8px;line-height:1.42;padding-top:8px;border-top:1px solid var(--line-soft);}
+
+  .flowcol{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 10px;gap:6px;}
+  .flowcol .ar{color:var(--data);font-size:20px;line-height:1;}
+  .flowcol .fl{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);writing-mode:vertical-rl;transform:rotate(180deg);}
+
+  /* ANALYTICS zone */
+  .analytics-zone{
+    border:1px solid rgba(138,63,252,.26);border-radius:13px;
+    background:linear-gradient(180deg,rgba(138,63,252,.05),rgba(138,63,252,.012));
+    padding:15px 16px 17px;
+  }
+  .analytics-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:wrap;}
+  .analytics-head .desc{font-size:12px;color:var(--ink-2);}
+  .analytics-head .desc b{color:var(--analytics-deep);font-weight:600;}
+  .analytics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;}
+  .analytics-cap{
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 13px 14px;cursor:pointer;transition:.16s;position:relative;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .analytics-cap:hover{transform:translateY(-2px);border-color:var(--analytics);box-shadow:0 10px 24px rgba(105,41,196,.12);}
+  .analytics-cap .edge{position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--analytics-deep);}
+  .analytics-cap .cap-k{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--analytics-deep);margin-bottom:7px;font-weight:500;line-height:1.3;}
+  .analytics-cap .cap-prod{font-size:14px;font-weight:600;line-height:1.22;color:var(--ink);}
+  .analytics-cap .cap-sub{font-size:10px;color:var(--ink-3);margin-top:4px;line-height:1.35;font-family:'IBM Plex Mono',monospace;}
+  .analytics-cap .cap-why{font-size:11.5px;color:var(--ink-2);margin-top:9px;line-height:1.45;padding-top:9px;border-top:1px solid var(--line-soft);}
+
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;padding-top:4px;}
+  .legend .li{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-2);}
+  .swatch{width:13px;height:13px;border-radius:3px;display:inline-block;}
+  .sw-gov{background:var(--gov-deep);}
+  .sw-rules{background:var(--rules);}
+  .sw-data{background:var(--data);}
+  .sw-analytics{background:var(--analytics);}
+  .sw-native{background:var(--native);}
+
+  .hint{text-align:center;color:var(--ink-3);font-size:11.5px;margin-top:16px;font-family:'IBM Plex Mono',monospace;letter-spacing:.04em;}
+
+  /* drawer */
+  .drawer-bg{position:fixed;inset:0;background:rgba(19,23,29,.4);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:.2s;z-index:40;}
+  .drawer-bg.open{opacity:1;pointer-events:auto;}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:420px;max-width:92vw;background:var(--panel);border-left:1px solid var(--line);box-shadow:-12px 0 40px rgba(16,24,40,.16);transform:translateX(100%);transition:.26s cubic-bezier(.4,0,.2,1);z-index:50;overflow-y:auto;}
+  .drawer.open{transform:translateX(0);}
+  .drawer-inner{padding:26px 26px 50px;}
+  .d-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:20px;display:inline-block;font-weight:600;}
+  .d-tag.gov{background:rgba(36,161,72,.12);color:var(--gov-deep);border:1px solid rgba(36,161,72,.36);}
+  .d-tag.rules{background:rgba(255,131,43,.12);color:var(--rules-deep);border:1px solid rgba(255,131,43,.36);}
+  .d-tag.data{background:rgba(250,77,86,.1);color:var(--data-deep);border:1px solid rgba(250,77,86,.36);}
+  .d-tag.analytics{background:rgba(138,63,252,.1);color:var(--analytics-deep);border:1px solid rgba(138,63,252,.36);}
+  .drawer h2{font-size:21px;font-weight:600;margin:14px 0 4px;letter-spacing:-.01em;color:var(--ink);}
+  .drawer .plane-of{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase;}
+  .d-block{margin-top:22px;}
+  .d-block .h{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--data-deep);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+  .d-block .h::before{content:"";width:18px;height:1px;background:var(--data);display:inline-block;}
+  .d-block.gov-b .h{color:var(--gov-deep);}.d-block.gov-b .h::before{background:var(--gov);}
+  .d-block.rules-b .h{color:var(--rules-deep);}.d-block.rules-b .h::before{background:var(--rules);}
+  .d-block.analytics-b .h{color:var(--analytics-deep);}.d-block.analytics-b .h::before{background:var(--analytics);}
+  .d-block p{margin:0;font-size:14px;line-height:1.62;color:var(--ink);}
+  .d-value{background:rgba(36,161,72,.05);border:1px solid rgba(36,161,72,.22);border-radius:10px;padding:14px 16px;margin-top:20px;}
+  .d-value .h{color:var(--gov-deep);}.d-value .h::before{background:var(--gov);}
+  .d-value p{font-size:13px;color:var(--ink-2);}.d-value b{color:#0e6027;font-weight:600;}
+  .d-close{position:absolute;top:18px;right:20px;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink-2);font-size:18px;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;}
+  .d-close:hover{border-color:var(--data);color:var(--ink);}
+
+  @media(max-width:760px){
+    .head-row{flex-direction:column;}
+    .byline{text-align:left;border-right:none;border-left:3px solid var(--data);padding-right:0;padding-left:14px;}
+    .gov-grid{grid-template-columns:repeat(2,1fr);}
+    .rules-grid{grid-template-columns:1fr;}
+    .spine{grid-template-columns:1fr;}
+    .flowcol{flex-direction:row;padding:5px 0;}
+    .flowcol .ar{transform:rotate(90deg);}
+    .flowcol .fl{writing-mode:horizontal-tb;transform:none;}
+    .analytics-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="head-row">
+      <div class="head-main">
+        <p class="eyebrow">IBM Data Fabric · Reference Architecture v2</p>
+        <h1>Mainframe data modernization for Globe Life <span class="light">/ unlocking value through data products, business rules, and analytics</span></h1>
+        <p class="sub">Globe Life's z/OS migration presents an opportunity to modernize both the data layer and business logic while preserving operational systems. This architecture shows how <b>IBM Data Fabric</b> enables real-time data replication, governed data products, master data management, and advanced analytics — while <b>IBM ODM</b> extracts and modernizes business rules from COBOL code, creating a <b>modern data and decision platform</b> that adds value to existing mainframe operations across all five insurance companies.</p>
+      </div>
+      <div class="byline">
+        <div class="by-k">Prepared by</div>
+        <div class="by-name">IBM Data Fabric Team</div>
+        <div class="by-role">Data Architecture Specialists</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="board">
+
+    <!-- GOVERNANCE CANOPY -->
+    <div class="gov-zone">
+      <div class="gov-head">
+        <span class="zone-tab zt-gov"><span class="dot"></span>Data Governance</span>
+        <span class="desc">unified governance across mainframe + distributed — <b>catalog · classify · protect · govern · collaborate</b></span>
+      </div>
+      <div class="gov-grid">
+        <div class="cap" data-id="wxdi">
+          <div class="edge"></div>
+          <div class="cap-k">Data Intelligence Platform</div>
+          <div class="cap-prod">watsonx.data intelligence</div>
+          <div class="cap-sub">unified governance & catalog</div>
+          <div class="cap-why">Central governance platform for all data assets — mainframe and distributed. Automated discovery, classification, lineage tracking, and policy enforcement across the entire data estate.</div>
+        </div>
+        <div class="cap" data-id="dataproducts">
+          <div class="edge"></div>
+          <div class="cap-k">Data Product Hub</div>
+          <div class="cap-prod">Data Product Management</div>
+          <div class="cap-sub">curated, governed data products</div>
+          <div class="cap-why">Transform raw data into governed, reusable data products with clear ownership, SLAs, and consumption patterns. Enable self-service access while maintaining control.</div>
+        </div>
+        <div class="cap" data-id="dataprotection">
+          <div class="edge"></div>
+          <div class="cap-k">Data Protection</div>
+          <div class="cap-prod">Data Privacy & Security</div>
+          <div class="cap-sub">masking · encryption · access control</div>
+          <div class="cap-why">Protect sensitive policy and customer data with dynamic masking, encryption, and fine-grained access controls. Ensure compliance across all insurance lines.</div>
+        </div>
+        <div class="cap" data-id="dataquality">
+          <div class="edge"></div>
+          <div class="cap-k">Data Quality</div>
+          <div class="cap-prod">Quality Management</div>
+          <div class="cap-sub">profiling · rules · monitoring</div>
+          <div class="cap-why">Continuous data quality monitoring with automated profiling, business rules, and quality scorecards. Ensure data trustworthiness for analytics and operations.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="canopy-link"><span class="ln"></span>governance spans all data and rules below<span class="ln"></span></div>
+
+    <!-- BUSINESS RULES ZONE -->
+    <div class="rules-zone">
+      <div class="rules-head">
+        <span class="zone-tab zt-rules"><span class="dot"></span>Business Rules</span>
+        <span class="desc">extract, modernize, and manage business logic — <b>discover · extract · externalize · execute · govern</b></span>
+      </div>
+      <div class="rules-grid">
+        <div class="rules-cap" data-id="odm-extract">
+          <div class="edge"></div>
+          <div class="cap-k">Rule Discovery & Extraction</div>
+          <div class="cap-prod">ODM Rule Extraction</div>
+          <div class="cap-sub">mine COBOL for business rules</div>
+          <div class="cap-why">Analyze COBOL programs to identify and extract embedded business rules — underwriting logic, premium calculations, eligibility criteria. Transform procedural code into declarative rules.</div>
+        </div>
+        <div class="rules-cap" data-id="odm-manage">
+          <div class="edge"></div>
+          <div class="cap-k">Rule Management</div>
+          <div class="cap-prod">ODM Decision Center</div>
+          <div class="cap-sub">business-friendly rule authoring</div>
+          <div class="cap-why">Enable business analysts to view, modify, and test rules without coding. Version control, impact analysis, and simulation ensure safe rule changes across all insurance lines.</div>
+        </div>
+        <div class="rules-cap" data-id="odm-execute">
+          <div class="edge"></div>
+          <div class="cap-k">Rule Execution</div>
+          <div class="cap-prod">ODM Decision Server</div>
+          <div class="cap-sub">high-performance rule engine</div>
+          <div class="cap-why">Execute business rules at scale for real-time decisions. Integrate with applications, data pipelines, and analytics. Rules become reusable services consumed across the enterprise.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="canopy-link"><span class="ln"></span>rules inform data processing and analytics<span class="ln"></span></div>
+
+    <!-- DATA FLOW SPINE -->
+    <div class="data-zone">
+      <div class="data-head">
+        <span class="zone-tab zt-data"><span class="dot"></span>Data Flow</span>
+        <span class="desc">real-time replication from mainframe to lakehouse — <b>capture · stream · transform · store</b></span>
+      </div>
+
+      <div class="spine">
+        <div class="col">
+          <div class="col-head">Mainframe · z/OS</div>
+          <div class="est core">
+            <div class="est-k">Source systems</div>
+            <div class="est-nm">Policy & Customer Data</div>
+            <div class="est-li">VSAM datasets</div>
+            <div class="est-li">IMS databases</div>
+            <div class="est-li">Db2 for z/OS</div>
+            <div class="est-li">COBOL applications</div>
+          </div>
+        </div>
+
+        <div class="flowcol"><span class="fl">capture</span><span class="ar">→</span></div>
+
+        <div class="col">
+          <div class="col-head">Change Data Capture</div>
+          <div class="node" data-id="cdc">
+            <div class="edge"></div>
+            <div class="nd-prod">IBM Data Replication</div>
+            <div class="nd-sub">CDC Remote Capture for z/OS</div>
+            <div class="nd-why">Real-time capture of changes from VSAM, IMS, and Db2 with minimal mainframe impact. Log-based CDC ensures no application changes required.</div>
+          </div>
+          <div class="node" data-id="integration">
+            <div class="edge"></div>
+            <div class="nd-prod">watsonx.data integration</div>
+            <div class="nd-sub">ETL/ELT pipelines</div>
+            <div class="nd-why">Transform and enrich data in flight. Handle complex transformations, data quality rules, and business logic before landing in the lakehouse.</div>
+          </div>
+        </div>
+
+        <div class="flowcol"><span class="fl">stream</span><span class="ar">→</span></div>
+
+        <div class="col">
+          <div class="col-head">Event Streaming</div>
+          <div class="node" data-id="kafka">
+            <div class="edge"></div>
+            <div class="nd-prod">Confluent Kafka</div>
+            <div class="nd-sub">event streaming platform</div>
+            <div class="nd-why">High-throughput event streaming backbone. CDC feeds Kafka topics for real-time distribution to multiple consumers — analytics, applications, and data products.</div>
+          </div>
+          <div class="node" data-id="schemareg">
+            <div class="edge"></div>
+            <div class="nd-prod">Schema Registry</div>
+            <div class="nd-sub">schema management & evolution</div>
+            <div class="nd-why">Centralized schema management for all event streams. Ensures data contract consistency and enables schema evolution without breaking consumers.</div>
+          </div>
+        </div>
+
+        <div class="flowcol"><span class="fl">store</span><span class="ar">→</span></div>
+
+        <div class="col">
+          <div class="col-head">Data Lakehouse</div>
+          <div class="node" data-id="wxdata">
+            <div class="edge"></div>
+            <div class="nd-prod">watsonx.data</div>
+            <div class="nd-sub">open lakehouse with Iceberg</div>
+            <div class="nd-why">Open, scalable lakehouse built on Apache Iceberg. Store policy, claims, and customer data with ACID transactions, time travel, and schema evolution.</div>
+          </div>
+          <div class="node" data-id="mdm">
+            <div class="edge"></div>
+            <div class="nd-prod">IBM Master Data Management</div>
+            <div class="nd-sub">golden records & entity resolution</div>
+            <div class="nd-why">Create unified customer and policy views across all five insurance companies. Match, merge, and maintain golden records with full lineage and governance.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="canopy-link"><span class="ln"></span>data flows to analytics & consumption<span class="ln"></span></div>
+
+    <!-- ANALYTICS ZONE -->
+    <div class="analytics-zone">
+      <div class="analytics-head">
+        <span class="zone-tab zt-analytics"><span class="dot"></span>Analytics & Consumption</span>
+        <span class="desc">enable insights and operational use cases — <b>query · analyze · predict · serve</b></span>
+      </div>
+      <div class="analytics-grid">
+        <div class="analytics-cap" data-id="presto">
+          <div class="edge"></div>
+          <div class="cap-k">Query Engine</div>
+          <div class="cap-prod">Presto / Query Engines</div>
+          <div class="cap-sub">federated SQL queries</div>
+          <div class="cap-why">Query across lakehouse, MDM, and operational systems with a single SQL interface. Federate queries across multiple data sources without data movement.</div>
+        </div>
+        <div class="analytics-cap" data-id="wxai">
+          <div class="edge"></div>
+          <div class="cap-k">AI & Machine Learning</div>
+          <div class="cap-prod">watsonx.ai</div>
+          <div class="cap-sub">predictive models & gen AI</div>
+          <div class="cap-why">Build predictive models for risk assessment, fraud detection, and customer churn. Use foundation models for document processing and customer service automation.</div>
+        </div>
+        <div class="analytics-cap" data-id="bi">
+          <div class="edge"></div>
+          <div class="cap-k">Business Intelligence</div>
+          <div class="cap-prod">BI & Reporting Tools</div>
+          <div class="cap-sub">dashboards · reports · self-service</div>
+          <div class="cap-why">Enable business users with self-service analytics, dashboards, and reports. Connect Tableau, Power BI, or Cognos Analytics to governed data products.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="li"><span class="swatch sw-gov"></span>Data Governance (IBM)</div>
+      <div class="li"><span class="swatch sw-rules"></span>Business Rules (IBM ODM)</div>
+      <div class="li"><span class="swatch sw-data"></span>Data Flow (IBM)</div>
+      <div class="li"><span class="swatch sw-analytics"></span>Analytics & AI (IBM)</div>
+      <div class="li"><span class="swatch sw-native"></span>Mainframe-native</div>
+    </div>
+  </div>
+
+  <p class="hint">click any tile for detailed information</p>
+</div>
+
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer">
+  <button class="d-close" id="dClose">×</button>
+  <div class="drawer-inner">
+    <span class="d-tag" id="dTag">IBM</span>
+    <div class="plane-of" id="dPlane"></div>
+    <h2 id="dName"></h2>
+    <div class="d-block" id="dWhyBlock"><div class="h">Why it fits</div><p id="dWhy"></p></div>
+    <div class="d-value" id="dValueBox"><div class="h">Value for Globe Life</div><p id="dValue"></p></div>
+  </div>
+</aside>
+
+<script>
+const DATA = {
+  wxdi:{name:"watsonx.data intelligence",zone:"gov",plane:"Data Governance · Intelligence Platform",
+    why:"watsonx.data intelligence is the unified governance platform that catalogs, classifies, and governs all data assets across the mainframe and distributed estate. It automatically discovers data from VSAM, IMS, Db2, and the lakehouse, applies AI-powered classification to identify PII and sensitive data, tracks lineage from source to consumption, and enforces policies consistently. For Globe Life's five insurance companies, this means one governance view across all policy, claims, and customer data — regardless of where it lives.",
+    value:"<b>Unified governance:</b> One catalog and policy framework across mainframe and cloud. Automated discovery and classification reduce manual effort by 80%. Complete lineage from VSAM to analytics enables impact analysis and regulatory compliance. Self-service data access with built-in governance accelerates time-to-insight while maintaining control."},
+  dataproducts:{name:"Data Product Management",zone:"gov",plane:"Data Governance · Data Product Hub",
+    why:"Transform raw mainframe data into curated, governed data products that business teams can consume with confidence. Each data product has clear ownership, defined SLAs, quality metrics, and access controls. For example, create a 'Policy Master' data product that combines VSAM policy data with claims history and customer information — governed, versioned, and ready for consumption by analytics teams, actuaries, and business applications. Data products abstract complexity and provide a business-friendly interface to technical data assets.",
+    value:"<b>Accelerate analytics:</b> Data products reduce time-to-insight from weeks to days by providing pre-curated, trusted datasets. Clear ownership and SLAs ensure accountability. Self-service access with governance enables business users to find and use data without IT bottlenecks. Reusable data products eliminate redundant ETL work across teams."},
+  dataprotection:{name:"Data Privacy & Security",zone:"gov",plane:"Data Governance · Protection",
+    why:"Globe Life handles highly sensitive policy and customer data across five insurance companies. Dynamic data masking protects PII in non-production environments and for unauthorized users. Column-level encryption secures data at rest in the lakehouse. Fine-grained access controls ensure users only see data they're authorized for — even within a single table. Data protection policies defined once in watsonx.data intelligence are enforced consistently across all consumption points — whether users query via Presto, access through BI tools, or consume data products.",
+    value:"<b>Compliance & risk reduction:</b> Automated PII detection and protection reduce compliance risk. Dynamic masking enables safe use of production data for testing and development. Audit trails track all data access for regulatory reporting. Consistent policy enforcement across all channels eliminates security gaps."},
+  dataquality:{name:"Quality Management",zone:"gov",plane:"Data Governance · Quality",
+    why:"Data quality is foundational for trusted analytics and operations. Automated profiling analyzes mainframe data as it's replicated, identifying patterns, anomalies, and quality issues. Business rules validate data against policy requirements — for example, ensuring policy effective dates are logical, premium amounts are within expected ranges, and customer records are complete. Quality scorecards provide visibility into data health across all five insurance companies. Issues are flagged in real-time, enabling proactive remediation before bad data impacts downstream analytics or operations.",
+    value:"<b>Trusted data:</b> Continuous quality monitoring ensures analytics are built on reliable data. Automated profiling reduces manual data investigation by 70%. Business rules catch data issues at the source before they propagate. Quality metrics provide transparency and accountability for data stewards."},
+
+  "odm-extract":{name:"ODM Rule Extraction",zone:"rules",plane:"Business Rules · Discovery & Extraction",
+    why:"Decades of business logic are embedded in COBOL programs across Globe Life's five insurance companies — underwriting rules, premium calculations, eligibility criteria, claims processing logic. IBM ODM's rule extraction capabilities analyze COBOL code to identify decision points, conditional logic, and business rules. These rules are extracted and transformed into declarative, business-readable format. This is critical for modernization: rather than rewriting COBOL applications, extract the valuable business logic and externalize it as managed rules that can be reused across new applications, data pipelines, and analytics.",
+    value:"<b>Preserve business knowledge:</b> Extract 30+ years of business logic from COBOL without losing institutional knowledge. Automated extraction reduces manual analysis by 80%. Documented rules become a business asset that survives technology changes. Enables gradual modernization without big-bang rewrites."},
+  "odm-manage":{name:"ODM Decision Center",zone:"rules",plane:"Business Rules · Management",
+    why:"Once rules are extracted from COBOL, they need to be managed, versioned, and evolved. ODM Decision Center provides a business-friendly interface where actuaries, underwriters, and business analysts can view, modify, and test rules without writing code. Rules are expressed in natural language (e.g., 'If applicant age > 65 and policy type = Term Life, then premium multiplier = 1.5'). Version control tracks all changes, impact analysis shows which policies and applications are affected, and simulation enables testing rule changes before deployment. For Globe Life, this means business users can adapt rules to market conditions, regulatory changes, or new products without waiting for IT.",
+    value:"<b>Business agility:</b> Business users modify rules in hours instead of months. Version control and audit trails ensure compliance. Simulation prevents costly errors. Rules become a strategic asset that can be quickly adapted to market changes, new regulations, or competitive pressures."},
+  "odm-execute":{name:"ODM Decision Server",zone:"rules",plane:"Business Rules · Execution",
+    why:"Extracted and managed rules need to execute at scale for real-time decisions. ODM Decision Server is a high-performance rule engine that evaluates thousands of rules per second. Rules can be invoked as REST APIs, embedded in applications, called from data pipelines (e.g., during ETL to apply business logic), or used in analytics (e.g., to score policies or customers). For Globe Life, this means underwriting rules can be applied consistently across all five insurance companies, premium calculations are standardized, and business logic is reusable across channels — web, mobile, call center, and batch processing.",
+    value:"<b>Consistent decisions at scale:</b> Execute rules at 10,000+ decisions per second for real-time applications. Rules as APIs enable reuse across all channels and applications. Consistent logic across all five insurance companies reduces errors and improves customer experience. Integration with data pipelines ensures business rules are applied during data processing."},
+
+  cdc:{name:"IBM Data Replication (CDC)",zone:"data",plane:"Data Flow · Change Data Capture",
+    why:"IBM Data Replication with Remote Capture for z/OS is purpose-built for mainframe data replication. It captures changes from VSAM, IMS, and Db2 in real-time using log-based CDC — meaning zero impact on COBOL applications and minimal mainframe overhead. No application changes required. For Globe Life's migration, this is critical: the policy applications continue running unchanged while data flows to the lakehouse in real-time. CDC handles the complexity of VSAM record structures, IMS segments, and Db2 tables, delivering clean, structured change events to downstream systems.",
+    value:"<b>Real-time data with zero disruption:</b> Applications run unchanged while data replicates in real-time. Log-based capture means <1% CPU overhead on z/OS. Initial load plus continuous CDC ensures lakehouse is always current. Support for VSAM, IMS, and Db2 covers all mainframe data sources across the five insurance companies."},
+  integration:{name:"watsonx.data integration",zone:"data",plane:"Data Flow · Transformation",
+    why:"Raw mainframe data often needs transformation before it's useful for analytics. watsonx.data integration provides ETL/ELT pipelines that transform, enrich, and cleanse data in flight. For example, convert COBOL packed decimals to standard formats, join policy data with customer reference data, apply business rules (from ODM), and standardize codes across the five insurance companies. Transformations can run on-premises or in cloud, with visual design tools for business analysts and code-based options for developers. Integration with watsonx.data intelligence ensures all transformations are cataloged and lineage is tracked.",
+    value:"<b>Clean, analytics-ready data:</b> Transform mainframe data into business-friendly formats without custom code. Visual design accelerates pipeline development. Integration with ODM enables business rules to be applied during data processing. Reusable transformation logic reduces redundancy. Integration with governance ensures all transformations are documented and auditable."},
+  kafka:{name:"Confluent Kafka",zone:"data",plane:"Data Flow · Event Streaming",
+    why:"Confluent Kafka serves as the high-throughput event streaming backbone between CDC and the lakehouse. CDC publishes change events to Kafka topics — one topic per table or dataset. Multiple consumers can subscribe to these topics: the lakehouse for historical analytics, real-time applications for operational use cases, ODM Decision Server for rule-based processing, and data products for curated consumption. Kafka's durability and replay capabilities mean consumers can process events at their own pace. For Globe Life, this decouples the mainframe replication from downstream consumption, providing flexibility and resilience.",
+    value:"<b>Flexible, scalable streaming:</b> Decouple data producers from consumers for architectural flexibility. Multiple consumers can process the same events independently. Kafka's durability enables replay for recovery or new use cases. Proven scalability handles high-volume mainframe data streams. Integration with ODM enables real-time rule-based decisions on streaming data."},
+  schemareg:{name:"Schema Registry",zone:"data",plane:"Data Flow · Schema Management",
+
+    why:"As mainframe data structures evolve — new fields added to VSAM records, IMS segments restructured — downstream consumers need to adapt without breaking. Confluent Schema Registry provides centralized schema management and evolution. Schemas are versioned and validated, ensuring compatibility between producers (CDC) and consumers (lakehouse, applications, ODM). For Globe Life's five insurance companies with different data structures, Schema Registry ensures consistency and enables safe evolution as systems modernize.",
+    value:"<b>Safe schema evolution:</b> Centralized schema management prevents breaking changes. Versioning enables backward and forward compatibility. Automatic validation catches schema issues before they impact consumers. Documentation of data contracts improves collaboration between teams."},
+  wxdata:{name:"watsonx.data",zone:"data",plane:"Data Flow · Lakehouse",
+    why:"watsonx.data is IBM's open lakehouse platform built on Apache Iceberg. It provides a scalable, cost-effective repository for all replicated mainframe data — policy records, claims history, customer information across all five insurance companies. Unlike traditional data warehouses, the lakehouse supports both structured and semi-structured data, enables ACID transactions for data consistency, provides time travel for historical analysis, and allows schema evolution without rewriting data. The open architecture means no vendor lock-in — data is stored in standard Parquet format on object storage, accessible by any tool.",
+    value:"<b>Scalable, open data platform:</b> Store decades of policy and claims history cost-effectively. ACID transactions ensure data consistency. Time travel enables historical analysis and regulatory reporting. Open format (Iceberg/Parquet) prevents vendor lock-in. Query with any tool — Presto, Spark, or BI platforms."},
+  mdm:{name:"IBM Master Data Management",zone:"data",plane:"Data Flow · Master Data",
+    why:"Globe Life's five insurance companies have overlapping customers and policies, but data is fragmented across separate mainframe systems. IBM MDM creates unified 'golden records' by matching and merging customer and policy data across all sources. Probabilistic matching identifies the same customer across different systems even with variations in name, address, or identifiers. Stewardship workflows enable data stewards to review and approve matches. The result is a single, trusted view of each customer and policy — essential for cross-sell, customer service, and regulatory reporting.",
+    value:"<b>Single customer view:</b> Unified customer records across all five insurance companies enable cross-sell and better service. Automated matching reduces manual effort by 90%. Stewardship workflows ensure data quality. Full lineage shows which source systems contributed to each golden record. MDM becomes the authoritative source for customer and policy master data."},
+
+  presto:{name:"Presto / Query Engines",zone:"analytics",plane:"Analytics · Query Engine",
+    why:"Presto (and other query engines like Trino) provide federated SQL access across the entire data estate. Business analysts can write a single SQL query that joins lakehouse data with MDM golden records and even reaches back to operational mainframe systems — all without moving data. For Globe Life, this means actuaries can analyze policy performance across all five companies, claims analysts can investigate trends, and data scientists can build models using comprehensive datasets. Presto's distributed architecture handles petabyte-scale data with sub-second query performance.",
+    value:"<b>Unified SQL access:</b> Query across lakehouse, MDM, and operational systems with standard SQL. No data movement required for federated queries. Sub-second performance on large datasets. Familiar SQL interface accelerates adoption by business analysts. Integration with BI tools enables self-service analytics."},
+  wxai:{name:"watsonx.ai",zone:"analytics",plane:"Analytics · AI & ML",
+    why:"watsonx.ai enables Globe Life to build predictive models and leverage generative AI on their data. Use cases include: fraud detection by analyzing claims patterns, customer churn prediction to improve retention, risk assessment for underwriting (using both data and ODM rules), and document processing to extract information from policy applications. Foundation models can automate customer service responses and generate policy summaries. All models are trained on governed data from the lakehouse, ensuring quality and compliance. Model lineage tracks which data was used, enabling auditability and reproducibility.",
+    value:"<b>AI-powered insights:</b> Predictive models improve underwriting accuracy and reduce fraud losses. Generative AI automates document processing, reducing manual effort by 60%. Foundation models enable natural language interaction with data. Integration with ODM rules ensures AI decisions align with business logic. Governed AI ensures models are built on trusted data with full lineage and auditability."},
+  bi:{name:"BI & Reporting Tools",zone:"analytics",plane:"Analytics · Business Intelligence",
+    why:"Business users need intuitive access to data without writing SQL. Connect Tableau, Power BI, Cognos Analytics, or other BI tools to watsonx.data and data products. Users can build dashboards, create reports, and perform ad-hoc analysis using familiar tools. For Globe Life, this means actuaries can analyze policy performance, claims managers can track trends, and executives can monitor KPIs — all using self-service BI tools connected to governed, real-time data from the mainframe. Data products provide pre-curated datasets optimized for common BI use cases.",
+    value:"<b>Self-service analytics:</b> Business users access data without IT bottlenecks. Familiar BI tools accelerate adoption. Real-time dashboards reflect current mainframe data. Governed data products ensure users work with trusted, approved datasets. Reduced report development time from weeks to hours."}
+};
+
+const drawer=document.getElementById('drawer');
+const drawerBg=document.getElementById('drawerBg');
+function openDrawer(id){
+  const d=DATA[id]; if(!d) return;
+  const tag=document.getElementById('dTag');
+  const tlabel={gov:"IBM · Governance",rules:"IBM · Business Rules",data:"IBM · Data Flow",analytics:"IBM · Analytics"}[d.zone]||"IBM";
+  tag.textContent=tlabel; tag.className="d-tag "+d.zone;
+  document.getElementById('dPlane').textContent=d.plane;
+  document.getElementById('dName').textContent=d.name;
+  document.getElementById('dWhy').innerHTML=d.why;
+  document.getElementById('dWhyBlock').className="d-block"+(d.zone==="gov"?" gov-b":d.zone==="rules"?" rules-b":d.zone==="analytics"?" analytics-b":"");
+  document.getElementById('dValue').innerHTML=d.value;
+  drawer.classList.add('open'); drawerBg.classList.add('open');
+}
+function closeDrawer(){drawer.classList.remove('open');drawerBg.classList.remove('open');}
+document.querySelectorAll('.cap,.rules-cap,.node,.analytics-cap').forEach(n=>n.addEventListener('click',()=>openDrawer(n.dataset.id)));
+document.getElementById('dClose').addEventListener('click',closeDrawer);
+drawerBg.addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{if(e.key==="Escape")closeDrawer();});
+</script>
+</body>
+</html>

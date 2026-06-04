@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBM Automation — Mainframe to Distributed & AWS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f6;
+    --panel:#ffffff;
+    --panel-2:#f6f8fb;
+    --line:#dadfe8;
+    --line-soft:#e6eaf1;
+    --ink:#13171d;
+    --ink-2:#4d5560;
+    --ink-3:#7b8492;
+    --ibm:#0f62fe;
+    --ibm-deep:#0043ce;
+    --ops:#8a3ffc;
+    --ops-deep:#6929c4;
+    --coexist:#007d79;
+    --native:#5a6571;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;}
+  body{
+    background:
+      radial-gradient(900px 520px at 8% -10%, rgba(138,63,252,.07), transparent 60%),
+      radial-gradient(820px 520px at 94% 6%, rgba(15,98,254,.06), transparent 55%),
+      var(--bg);
+    min-height:100vh;
+  }
+  .wrap{max-width:1460px;margin:0 auto;padding:32px 30px 70px;}
+
+  header{margin-bottom:24px;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ibm);margin:0 0 10px;}
+  h1{font-size:27px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px;line-height:1.16;color:var(--ink);}
+  h1 .light{color:var(--ink-3);font-weight:300;}
+  .sub{color:var(--ink-2);font-size:13.5px;max-width:980px;line-height:1.58;margin:0;}
+  .sub b{font-weight:600;}
+
+  .head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;}
+  .head-main{min-width:0;}
+  .byline{flex:0 0 auto;text-align:right;border-right:3px solid var(--ibm);padding-right:15px;margin-top:2px;}
+  .byline .by-k{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px;}
+  .byline .by-name{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.01em;}
+  .byline .by-role{font-size:11px;color:var(--ibm-deep);font-weight:500;margin-top:3px;letter-spacing:.01em;}
+
+  .ipaas-tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--ibm);padding:2px 6px;border-radius:20px;font-weight:600;vertical-align:middle;margin-left:6px;}
+
+  .board{
+    border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(180deg,#ffffff,#fbfcfe);
+    box-shadow:0 1px 3px rgba(16,24,40,.05),0 18px 46px rgba(16,24,40,.06);
+    padding:22px;position:relative;overflow:hidden;
+  }
+
+  .zone-tab{display:inline-flex;align-items:center;gap:9px;font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:.15em;text-transform:uppercase;padding:6px 14px;border-radius:30px;font-weight:600;}
+  .zone-tab .dot{width:8px;height:8px;border-radius:50%;}
+  .zt-ops{background:rgba(138,63,252,.1);color:var(--ops-deep);border:1px solid rgba(138,63,252,.32);}
+  .zt-ops .dot{background:var(--ops);}
+  .zt-integ{background:rgba(15,98,254,.1);color:var(--ibm-deep);border:1px solid rgba(15,98,254,.32);}
+  .zt-integ .dot{background:var(--ibm);}
+
+  /* OPERATIONS canopy — one horizontal row, locked */
+  .ops-zone{
+    border:1px solid rgba(138,63,252,.26);border-radius:13px;
+    background:linear-gradient(180deg,rgba(138,63,252,.06),rgba(138,63,252,.015));
+    padding:15px 16px 17px;margin-bottom:8px;
+  }
+  .ops-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:wrap;}
+  .ops-head .desc{font-size:12px;color:var(--ink-2);}
+  .ops-head .desc b{color:var(--ops-deep);font-weight:600;}
+  .ops-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;}
+  .cap{
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 13px 14px;cursor:pointer;transition:.16s;position:relative;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .cap:hover{transform:translateY(-2px);border-color:var(--ops);box-shadow:0 10px 24px rgba(105,41,196,.12);}
+  .cap .cap-k{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--ops-deep);margin-bottom:7px;font-weight:500;line-height:1.3;}
+  .cap .cap-prod{font-size:14px;font-weight:600;line-height:1.22;color:var(--ink);}
+  .cap .cap-sub{font-size:10px;color:var(--ink-3);margin-top:4px;line-height:1.35;font-family:'IBM Plex Mono',monospace;}
+  .cap .cap-why{font-size:11.5px;color:var(--ink-2);margin-top:9px;line-height:1.45;padding-top:9px;border-top:1px solid var(--line-soft);}
+  .cap .edge{position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--ops-deep);}
+  .cap .pri{position:absolute;top:10px;right:10px;font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--ops-deep);background:rgba(138,63,252,.1);border:1px solid rgba(138,63,252,.3);padding:2px 6px;border-radius:20px;font-weight:600;}
+
+  .canopy-link{display:flex;align-items:center;gap:8px;justify-content:center;margin:10px 0 7px;color:var(--ops-deep);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;}
+  .canopy-link .ln{height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--ops),transparent);}
+
+  /* INTEGRATION spine */
+  .integ-zone{
+    border:1px solid rgba(15,98,254,.26);border-radius:13px;
+    background:linear-gradient(180deg,rgba(15,98,254,.05),rgba(15,98,254,.012));
+    padding:15px 16px 17px;
+  }
+  .integ-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:15px;flex-wrap:wrap;}
+  .integ-head .desc{font-size:12px;color:var(--ink-2);}
+  .integ-head .desc b{color:var(--ibm-deep);font-weight:600;}
+
+  .spine{display:grid;grid-template-columns:1.05fr auto 1.2fr auto 1fr;align-items:stretch;}
+  .col{display:flex;flex-direction:column;gap:10px;}
+  .col-head{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:1px;text-align:center;}
+
+  .est{border-radius:11px;padding:13px 14px;border:1px solid var(--line);background:var(--panel);height:100%;box-shadow:0 1px 2px rgba(16,24,40,.04);}
+  .est.core{border-color:rgba(90,101,113,.4);background:linear-gradient(180deg,#f7f9fc,#eef2f7);}
+  .est .est-k{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--native);margin-bottom:8px;}
+  .est .est-nm{font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);}
+  .est .est-li{font-size:11.5px;color:var(--ink-2);margin-top:8px;display:flex;gap:7px;line-height:1.35;}
+  .est .est-li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--native);margin-top:6px;flex:0 0 auto;}
+
+  .node{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;transition:.16s;position:relative;box-shadow:0 1px 2px rgba(16,24,40,.04);}
+  .node:hover{transform:translateY(-2px);border-color:var(--ibm);box-shadow:0 10px 24px rgba(15,98,254,.12);}
+  .node .edge{position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:3px;background:var(--ibm);}
+  .node .nd-prod{font-size:13px;font-weight:600;line-height:1.22;color:var(--ink);}
+  .node .nd-sub{font-size:10.5px;color:var(--ink-3);margin-top:4px;line-height:1.35;font-family:'IBM Plex Mono',monospace;}
+  .node .nd-why{font-size:11px;color:var(--ink-2);margin-top:8px;line-height:1.42;padding-top:8px;border-top:1px solid var(--line-soft);}
+  .node.coexist{border-style:dashed;border-color:rgba(0,125,121,.45);}
+  .node.coexist .edge{background:var(--coexist);}
+  .node.coexist .nd-prod{color:var(--coexist);}
+
+  .flowcol{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 10px;gap:6px;}
+  .flowcol .ar{color:var(--ibm);font-size:20px;line-height:1;}
+  .flowcol .fl{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);writing-mode:vertical-rl;transform:rotate(180deg);}
+
+  .coexist-row{margin-top:11px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .coexist-row .cx-label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--coexist);flex:0 0 auto;}
+  .coexist-row .node{flex:1 1 0;min-width:0;}
+  .coexist-row .node.iwhi-box{flex:1.5 1 0;border-color:rgba(15,98,254,.45);background:linear-gradient(180deg,rgba(15,98,254,.06),#ffffff);}
+  .coexist-row .node.iwhi-box .edge{background:var(--ibm);}
+  .coexist-row .node.iwhi-box .nd-prod{color:var(--ibm-deep);}
+
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;padding-top:4px;}
+  .legend .li{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-2);}
+  .swatch{width:13px;height:13px;border-radius:3px;display:inline-block;}
+  .sw-ops{background:var(--ops-deep);}
+  .sw-integ{background:var(--ibm);}
+  .sw-coexist{background:transparent;border:1.5px dashed var(--coexist);}
+  .sw-native{background:var(--native);}
+
+  .hint{text-align:center;color:var(--ink-3);font-size:11.5px;margin-top:16px;font-family:'IBM Plex Mono',monospace;letter-spacing:.04em;}
+
+  /* drawer */
+  .drawer-bg{position:fixed;inset:0;background:rgba(19,23,29,.4);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:.2s;z-index:40;}
+  .drawer-bg.open{opacity:1;pointer-events:auto;}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:420px;max-width:92vw;background:var(--panel);border-left:1px solid var(--line);box-shadow:-12px 0 40px rgba(16,24,40,.16);transform:translateX(100%);transition:.26s cubic-bezier(.4,0,.2,1);z-index:50;overflow-y:auto;}
+  .drawer.open{transform:translateX(0);}
+  .drawer-inner{padding:26px 26px 50px;}
+  .d-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:20px;display:inline-block;font-weight:600;}
+  .d-tag.ops{background:rgba(138,63,252,.12);color:var(--ops-deep);border:1px solid rgba(138,63,252,.36);}
+  .d-tag.integ{background:rgba(15,98,254,.1);color:var(--ibm-deep);border:1px solid rgba(15,98,254,.36);}
+  .d-tag.coexist{background:rgba(0,125,121,.1);color:var(--coexist);border:1px solid rgba(0,125,121,.36);}
+  .drawer h2{font-size:21px;font-weight:600;margin:14px 0 4px;letter-spacing:-.01em;color:var(--ink);}
+  .drawer .plane-of{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase;}
+  .d-block{margin-top:22px;}
+  .d-block .h{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ibm-deep);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+  .d-block .h::before{content:"";width:18px;height:1px;background:var(--ibm);display:inline-block;}
+  .d-block.ops-b .h{color:var(--ops-deep);}.d-block.ops-b .h::before{background:var(--ops);}
+  .d-block p{margin:0;font-size:14px;line-height:1.62;color:var(--ink);}
+  .d-value{background:rgba(0,125,121,.05);border:1px solid rgba(0,125,121,.22);border-radius:10px;padding:14px 16px;margin-top:20px;}
+  .d-value .h{color:var(--coexist);}.d-value .h::before{background:var(--coexist);}
+  .d-value p{font-size:13px;color:var(--ink-2);}.d-value b{color:#005d5d;font-weight:600;}
+  .d-close{position:absolute;top:18px;right:20px;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink-2);font-size:18px;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;}
+  .d-close:hover{border-color:var(--ibm);color:var(--ink);}
+
+  /* keep ops row a single clean line on normal screens; only stack on true mobile */
+  @media(max-width:760px){
+    .head-row{flex-direction:column;}
+    .byline{text-align:left;border-right:none;border-left:3px solid var(--ibm);padding-right:0;padding-left:14px;}
+    .ops-grid{grid-template-columns:repeat(2,1fr);}
+    .spine{grid-template-columns:1fr;}
+    .flowcol{flex-direction:row;padding:5px 0;}
+    .flowcol .ar{transform:rotate(90deg);}
+    .flowcol .fl{writing-mode:horizontal-tb;transform:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="head-row">
+      <div class="head-main">
+        <p class="eyebrow">IBM Automation Portfolio · Reference Architecture</p>
+        <h1>Bridging the mainframe policy engine to distributed &amp; AWS <span class="light">/ where IBM Automation fits across integration and operations</span></h1>
+        <p class="sub">The core policy engine lives on z/OS. The target is a real-time bridge to the distributed and AWS estate — API-enabled, with <b>minimal mainframe change</b>. This picture shows where IBM's Automation portfolio fits across two domains: the <b style="color:var(--ops-deep)">operations capabilities</b> that observe, manage, automate, provision and optimize the whole hybrid estate, and the <b style="color:var(--ibm-deep)">integration flow</b> that moves logic and data off the mainframe.</p>
+      </div>
+      <div class="byline">
+        <div class="by-k">Prepared by</div>
+        <div class="by-name">Ola Laleye</div>
+        <div class="by-role">IBM Automation Architect</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="board">
+
+    <!-- OPERATIONS CANOPY -->
+    <div class="ops-zone">
+      <div class="ops-head">
+        <span class="zone-tab zt-ops"><span class="dot"></span>Operations</span>
+        <span class="desc">one operating model across mainframe + distributed — <b>observe · manage · automate · provision · optimize</b></span>
+      </div>
+      <div class="ops-grid">
+        <div class="cap" data-id="instana">
+          <div class="edge"></div>
+          <div class="cap-k">Observability</div>
+          <div class="cap-prod">Instana</div>
+          <div class="cap-sub">expand distributed → extend to Z</div>
+          <div class="cap-why">Already on distributed. Expand that footprint, then extend the same single pane onto the mainframe — one view across the whole hybrid estate.</div>
+        </div>
+        <div class="cap" data-id="concert">
+          <div class="edge"></div>
+          <div class="cap-k">Manageability &amp; Governance</div>
+          <div class="cap-prod">IBM Concert</div>
+          <div class="cap-sub">agentic ITOps platform</div>
+          <div class="cap-why">One governance view of operational and application risk, with agentic, automated workflows that surface and act on issues across the estate.</div>
+        </div>
+        <div class="cap" data-id="autorch">
+          <div class="edge"></div>
+          <div class="cap-k">Automation &amp; Orchestration</div>
+          <div class="cap-prod">Workload Automation + Ansible</div>
+          <div class="cap-sub">workload + config / ops automation</div>
+          <div class="cap-why">One orchestrator for batch and event-driven work across Z, distributed and cloud, with Ansible codifying configuration and operational runbooks.</div>
+        </div>
+        <div class="cap" data-id="provsec">
+          <div class="edge"></div>
+          <div class="cap-k">Provisioning &amp; Secrets</div>
+          <div class="cap-prod">Terraform + Vault</div>
+          <div class="cap-sub">infrastructure as code + secrets</div>
+          <div class="cap-why">Terraform provisions infrastructure as code across cloud and on-prem; Vault centralizes secrets and access control — governance for a managed-service estate.</div>
+        </div>
+        <div class="cap" data-id="finops">
+          <div class="edge"></div>
+          <div class="cap-k">Cost / FinOps</div>
+          <div class="cap-prod">Turbonomic + Cloudability</div>
+          <div class="cap-sub">optimize + visibility</div>
+          <div class="cap-why">Turbonomic continuously right-sizes workloads; Cloudability unifies cloud cost visibility — turning cost management into continuous action.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="canopy-link"><span class="ln"></span>operations spans everything below<span class="ln"></span></div>
+
+    <!-- INTEGRATION SPINE -->
+    <div class="integ-zone">
+      <div class="integ-head">
+        <span class="zone-tab zt-integ"><span class="dot"></span>Integration</span>
+        <span class="desc">reuse logic, move data, API-enable the mainframe — <b>minimal mainframe change</b></span>
+      </div>
+
+      <div class="spine">
+        <div class="col">
+          <div class="col-head">Mainframe · z/OS</div>
+          <div class="est core">
+            <div class="est-k">System of record</div>
+            <div class="est-nm">Core Policy Engine</div>
+            <div class="est-li">CICS transactions</div>
+            <div class="est-li">COBOL business logic</div>
+            <div class="est-li">VSAM policy data</div>
+          </div>
+        </div>
+
+        <div class="flowcol"><span class="fl">access</span><span class="ar">→</span></div>
+
+        <div class="col">
+          <div class="col-head">IBM integration bridge</div>
+          <div class="node" data-id="access">
+            <div class="edge"></div>
+            <div class="nd-prod">Mainframe Access</div>
+            <div class="nd-sub">z/OS Connect · CICS TG · DVM</div>
+            <div class="nd-why">REST/OpenAPI over CICS, reuse of COBOL logic, and SQL access to VSAM — no rewrite of the policy application.</div>
+          </div>
+          <div class="node" data-id="transport">
+            <div class="edge"></div>
+            <div class="nd-prod">Transport &amp; Mediation</div>
+            <div class="nd-sub">IBM MQ → webMethods Integration</div>
+            <div class="nd-why">Assured delivery off the mainframe, then enrich, transform and mediate on IBM's hybrid integration platform — decoupling cyclical batch from real-time cloud.</div>
+          </div>
+        </div>
+
+        <div class="flowcol"><span class="fl">expose</span><span class="ar">→</span></div>
+
+        <div class="col">
+          <div class="col-head">Distributed &amp; cloud · AWS</div>
+          <div class="node" data-id="expose">
+            <div class="edge"></div>
+            <div class="nd-prod">Expose &amp; Secure</div>
+            <div class="nd-sub">API Connect + DataPower</div>
+            <div class="nd-why">Manage and secure the new mainframe APIs at one plane, with a hardened edge gateway for PII and public-facing traffic.</div>
+          </div>
+          <div class="est">
+            <div class="est-k">Consumers</div>
+            <div class="est-nm">Channel &amp; policy apps</div>
+            <div class="est-li">real-time policy data via REST</div>
+            <div class="est-li">events via Kafka</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="coexist-row">
+        <span class="cx-label">works alongside</span>
+        <div class="node coexist" data-id="msk">
+          <div class="edge"></div>
+          <div class="nd-prod">AWS MSK / Kafka</div>
+          <div class="nd-sub">streaming backbone — IBM feeds it (MQ → Kafka)</div>
+        </div>
+        <div class="node coexist" data-id="mulesoft">
+          <div class="edge"></div>
+          <div class="nd-prod">MuleSoft</div>
+          <div class="nd-sub">existing integration platform — IBM complements it</div>
+        </div>
+        <div class="node iwhi-box" data-id="iwhi">
+          <div class="edge"></div>
+          <div class="nd-prod">IBM webMethods Hybrid Integration<span class="ipaas-tag">iPaaS</span></div>
+          <div class="nd-sub">one platform for every integration style</div>
+          <div class="nd-why">Unifies API, application, B2B/EDI, event and file integration on a single hybrid platform — spanning cloud and on-prem. One place to build, secure and govern every integration pattern.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="li"><span class="swatch sw-ops"></span>Operations (IBM)</div>
+      <div class="li"><span class="swatch sw-integ"></span>Integration (IBM)</div>
+      <div class="li"><span class="swatch sw-coexist"></span>Works alongside existing estate</div>
+      <div class="li"><span class="swatch sw-native"></span>Mainframe-native</div>
+    </div>
+  </div>
+
+  <p class="hint">click any tile for the detail behind it</p>
+</div>
+
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer">
+  <button class="d-close" id="dClose">×</button>
+  <div class="drawer-inner">
+    <span class="d-tag" id="dTag">IBM</span>
+    <div class="plane-of" id="dPlane"></div>
+    <h2 id="dName"></h2>
+    <div class="d-block" id="dWhyBlock"><div class="h">Why it fits</div><p id="dWhy"></p></div>
+    <div class="d-value" id="dValueBox"><div class="h">Value</div><p id="dValue"></p></div>
+  </div>
+</aside>
+
+<script>
+const DATA = {
+  instana:{name:"Instana",zone:"ops",plane:"Operations · Observability",
+    why:"Instana is already in place on the distributed side. The priority next step is a progression: expand the distributed footprint first, then extend the same single pane of glass onto the mainframe — so a policy transaction can be traced end-to-end from an AWS channel app, across the bridge, into CICS. One observability platform across the whole hybrid estate rather than separate worlds.",
+    value:"<b>Simplify:</b> one observability platform across hybrid, instead of separate mainframe and distributed views that are never correlated. Faster detection and root-cause across the full transaction path."},
+  concert:{name:"IBM Concert",zone:"ops",plane:"Operations · Manageability & Governance",
+    why:"An agentic ITOps platform that gives one governance view of operational and application risk across the hybrid estate — cost, certificate expiry, vulnerabilities, compliance posture — and drives automated workflows that surface and remediate issues. In a managed-service model, the business keeps the operational picture and owns the risk while day-to-day operations are run by a partner.",
+    value:"<b>Simplify &amp; de-risk:</b> one risk-and-governance lens, with automated workflows replacing manual, fragmented tracking across mainframe and distributed."},
+  autorch:{name:"IBM Workload Automation + Ansible",zone:"ops",plane:"Operations · Automation & Orchestration",
+    why:"IBM Workload Automation is one orchestrator driving cyclical mainframe batch and event-driven cloud work from a single control point, with dependencies that cross the bridge. Ansible codifies configuration and operational runbooks so that operations become repeatable, auditable infrastructure-as-code.",
+    value:"<b>Consolidate &amp; simplify:</b> one approach to scheduling and operational automation across the hybrid estate — consistent and auditable, which matters most within a managed-service operating model."},
+  provsec:{name:"Terraform + Vault",zone:"ops",plane:"Operations · Provisioning & Secrets",
+    why:"Terraform provisions infrastructure as code consistently across cloud and on-prem, so environments are built the same way every time. Vault centralizes secrets, credentials, rotation and access control across the estate. Together they are the provisioning-and-secrets foundation a managed-service model depends on.",
+    value:"<b>Standardize &amp; secure:</b> repeatable, auditable provisioning and centralized secrets — essential governance and control when a partner is operating the environment."},
+  finops:{name:"Turbonomic + Cloudability",zone:"ops",plane:"Operations · Cost / FinOps",
+    why:"Two halves of the cost story: Turbonomic continuously right-sizes and places workloads automatically across AWS and on-prem; Cloudability unifies cloud cost visibility and accountability. Together they turn cost management from after-the-fact reporting into continuous, automated action.",
+    value:"<b>Lower cost:</b> continuous optimization against the cloud bill, paired with clear, unified cost visibility for the business."},
+
+  access:{name:"Mainframe Access — z/OS Connect · CICS TG · DVM",zone:"integ",plane:"Integration · Access layer",
+    why:"The low-touch on-ramp. z/OS Connect exposes CICS as REST/OpenAPI; CICS Transaction Gateway lets applications invoke existing CICS programs and reuse decades of COBOL logic; Data Virtualization Manager presents SQL/JDBC access over the VSAM data. All three API-enable the mainframe with no rewrite of the policy-admin application.",
+    value:"<b>Reuse &amp; simplify:</b> the mainframe becomes standard APIs and SQL — existing business logic and data are reused rather than rebuilt."},
+  transport:{name:"Transport & Mediation — IBM MQ → webMethods Integration",zone:"integ",plane:"Integration · Transport & mediation",
+    why:"IBM MQ provides assured, once-only delivery off the mainframe to AWS — decoupling the cyclical batch world from real-time cloud without depending on continuous connectivity. IBM webMethods Integration (IWHI), IBM's hybrid integration platform, then enriches, transforms and mediates the data on the way through — and serves as IBM's broader integration platform working alongside the existing estate.",
+    value:"<b>Reliable &amp; flexible:</b> one guaranteed-delivery layer and one hybrid integration platform for enrichment, transformation and mediation — keeping logic off the mainframe."},
+  expose:{name:"Expose & Secure — API Connect + DataPower",zone:"integ",plane:"Integration · Expose & secure",
+    why:"API Connect is the single management plane for the new mainframe APIs — lifecycle, security and socialization. DataPower is the hardened security gateway at the edge for the PII-heavy, public-facing traffic.",
+    value:"<b>Govern &amp; secure:</b> one API management plane and one enforcement point for the new mainframe APIs."},
+
+  msk:{name:"AWS MSK / Kafka",zone:"coexist",plane:"Works alongside · Streaming backbone",
+    why:"The managed streaming backbone already running on AWS. IBM feeds it (MQ → Kafka) rather than replacing it — building on the existing investment.",
+    value:"<b>Build on what exists:</b> IBM integrates with the current streaming backbone rather than replacing it."},
+  mulesoft:{name:"MuleSoft",zone:"coexist",plane:"Works alongside · Existing integration platform",
+    why:"The existing integration platform of record. IBM's mainframe integration capabilities are designed to work alongside it, complementing the current estate rather than replacing it.",
+    value:"<b>Complementary:</b> IBM augments the existing integration investment, adding mainframe reach and hybrid integration where it adds value."},
+  iwhi:{name:"IBM webMethods Hybrid Integration",zone:"integ",plane:"Integration · Hybrid integration platform (iPaaS)",
+    why:"IBM's enterprise iPaaS — a single hybrid platform for every integration style: API management, application integration, B2B/EDI, event streaming and managed file transfer, spanning cloud and on-premises. It is the same platform performing transport and mediation on the integration flow, called out here as the strategic foundation that unifies integration patterns under one governed platform rather than a patchwork of point tools.",
+    value:"<b>One platform, every style:</b> bringing API, application, B2B and event integration onto a single hybrid iPaaS reduces tool sprawl and creates one consistent place to build, secure and govern integration across the estate."}
+};
+
+const drawer=document.getElementById('drawer');
+const drawerBg=document.getElementById('drawerBg');
+function openDrawer(id){
+  const d=DATA[id]; if(!d) return;
+  const tag=document.getElementById('dTag');
+  const tlabel={ops:"IBM · Operations",integ:"IBM · Integration",coexist:"Works alongside"}[d.zone]||"IBM";
+  tag.textContent=tlabel; tag.className="d-tag "+d.zone;
+  document.getElementById('dPlane').textContent=d.plane;
+  document.getElementById('dName').textContent=d.name;
+  document.getElementById('dWhy').innerHTML=d.why;
+  document.getElementById('dWhyBlock').className="d-block"+(d.zone==="ops"?" ops-b":"");
+  document.getElementById('dValue').innerHTML=d.value;
+  drawer.classList.add('open'); drawerBg.classList.add('open');
+}
+function closeDrawer(){drawer.classList.remove('open');drawerBg.classList.remove('open');}
+document.querySelectorAll('.cap,.node').forEach(n=>n.addEventListener('click',()=>openDrawer(n.dataset.id)));
+document.getElementById('dClose').addEventListener('click',closeDrawer);
+drawerBg.addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{if(e.key==="Escape")closeDrawer();});
+</script>
+</body>
+</html>
